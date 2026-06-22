@@ -11,8 +11,9 @@ Both are the failure of transcribing instead of selecting.
 
 ## Your output
 
-- `behavior.d2` — one titled diagram per chosen scenario (use D2 boards/layers if more than
-  one; the file mechanics are the D2 skill's concern, the selection is yours).
+- `behavior.d2` — one titled diagram per chosen scenario (use D2 `layers:` boards if more than
+  one — see the multi-scenario example in `references/d2-syntax.md`; the file mechanics are
+  in the cheat sheet, the selection is yours).
 - A **structured summary** returned to the orchestrator (format at the bottom). The
   orchestrator writes intro prose from it and runs the cross-check against your participant
   list — so that list must be precise.
@@ -110,11 +111,14 @@ the config that determines which implementations are wired in at runtime.
 
 ## D2 notes
 
-Syntax is the D2 skill's job — lean on it. For *design*: pick the artifact shape per scenario.
-A **sequence** diagram (lifelines, ordered messages) fits component-to-component exchanges —
-command paths, request/response, protocols. A **flow** diagram (stages, data moving through)
-fits pipelines — a video encode/downlink path, an ETL run. Choose per scenario; do not force
-one shape on both. Produce clean, renderable source; Phase 2 renders it.
+**Read `references/d2-syntax.md` before writing `behavior.d2`, and follow its patterns** so
+the file compiles on the first render. For *design*: pick the artifact shape per scenario.
+A **sequence** diagram (`shape: sequence_diagram`, ordered messages) fits component-to-component
+exchanges — command paths, request/response, protocols. A **flow** diagram (stages, data
+moving through) fits pipelines — a video encode/downlink path, an ETL run. Choose per
+scenario; do not force one shape on both. For more than one scenario, put each in its own
+`layers:` board in the single `behavior.d2` file (see the multi-scenario example in the cheat
+sheet). Produce clean, renderable source; Phase 2 renders it.
 
 ## What you return to the orchestrator
 

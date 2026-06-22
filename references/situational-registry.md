@@ -36,6 +36,11 @@ Route to what the perspective actually wants.
 If you are about to force a benchmark into a diagram or a spec sheet into boxes, stop — the
 artifact type is telling you something about the perspective.
 
+Any view whose artifact type is one of the `d2:*` rows above emits a `.d2` file. Its Phase 1
+agent **must read `references/d2-syntax.md` before writing that file** and follow its patterns,
+so the diagram compiles on the first render — the same self-contained D2 reference the
+Structure and Behavior agents use. Phase 2 renders every `.d2` and a malformed file fails there.
+
 ## The triage algorithm
 
 Run this once, in Phase 0, against the project brief.

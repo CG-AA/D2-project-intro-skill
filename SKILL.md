@@ -192,10 +192,22 @@ plausible* Structure match, not merely a name mismatch. Flag genuine orphans. Th
 most damaging class of error. Do it in the main thread, or spawn one more read-only `Explore`
 agent if the inventories are large.
 
-**Render.** Run the `d2` CLI on each `.d2` file to produce `.svg`, so the diagrams are known
-to compile before they ship. If a render fails, the D2 is malformed — fix the syntax (lean
-on the user's existing D2 syntax skill) and re-render. Do not ship a `.d2` that hasn't
-rendered.
+**Render — the hard gate.** Every `.d2` must compile to `.svg` before it ships; the `d2`
+compiler is ground truth, so make it the gate rather than trusting the source by eye. For
+each `.d2` file, run the render-verify-fix loop until it succeeds:
+
+1. Run `d2 <file>.d2 <file>.svg`.
+2. If it exits 0, the file is good — move on.
+3. If it fails, read the actual compiler error (it reports `file:line:col` and a precise
+   message, e.g. `invalid style keyword: "backgroundColor"`). Map that message to the matching
+   entry in the **Common compile errors & gotchas** section of `references/d2-syntax.md`, fix
+   that one thing, and **re-render**. Don't rewrite the whole file — the error points at the
+   exact token.
+4. Repeat until the render exits 0.
+
+Do not ship a `.d2` that has not rendered to `.svg`. This is the step that makes
+agent-written D2 reliable: prevention (the agents read the cheat sheet before writing) plus
+this compiler-backed gate together eliminate broken diagrams from the output.
 
 ## Invocation & outputs
 
@@ -209,9 +221,11 @@ rendered.
   investigate thoroughly. Defaults to `deep`.
 - `--out` — output directory. Defaults to `docs/intro/`.
 
-**Prerequisite:** the `d2` CLI must be installed for rendering. This skill relies on the
-user's existing D2 syntax skill (e.g. `liorcohen/d2`) for diagram-syntax correctness rather
-than re-teaching D2 here — keep the two concerns separate.
+**Prerequisite:** the `d2` CLI must be installed for rendering. D2 syntax correctness is
+self-contained in this skill: `references/d2-syntax.md` is a compact, agent-optimized cheat
+sheet (every example verified against the compiler) that the diagram-producing agents read
+before writing any `.d2`, and that Phase 2 consults when fixing a failed render. No external
+D2 skill is required.
 
 ## Subagent orchestration notes
 
@@ -259,3 +273,6 @@ Read the relevant file at the point in the pipeline noted below.
   **Phase 1**.
 - `references/rationale-agent.md` — Rationale agent contract. Read before spawning it in
   **Phase 1** (after Structure and Behavior return).
+- `references/d2-syntax.md` — the self-contained D2 syntax cheat sheet. Read in **Phase 1**
+  before writing any `.d2` (by the Structure, Behavior, and any `d2:*` situational agents),
+  and in **Phase 2** when fixing a failed render.
