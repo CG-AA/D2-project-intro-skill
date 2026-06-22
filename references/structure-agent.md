@@ -86,10 +86,13 @@ cross-check clean. Give each node a name a reader could grep for.
 
 ## D2 notes
 
-Syntax correctness is the D2 skill's job, not yours — lean on it and don't re-derive D2 rules
-here. For *design*: use containers to express grouping/layering, use connection direction to
-show dependency flow (who depends on whom), and theme consistently. Produce clean, renderable
-source; Phase 2 will render it to SVG and a malformed file will fail there.
+**Read `references/d2-syntax.md` before writing `structure.d2`, and follow its patterns** so
+the file compiles on the first render. The structural example there is the shape you want;
+mind the dot-notation rule for edges that cross a container boundary (the most common cause
+of a silently-wrong diagram). For *design*: use containers to express grouping/layering, use
+connection direction to show dependency flow (who depends on whom), and apply a `class` to
+external/peripheral nodes for consistent theming. Produce clean, renderable source; Phase 2
+renders it to SVG and a malformed file will fail there.
 
 ## What you return to the orchestrator
 
